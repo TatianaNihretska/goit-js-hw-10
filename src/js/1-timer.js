@@ -23,13 +23,15 @@ let intervalId = null;
 let userSelectedDate = null;
 
 
-flatpickr("#datetime-picker", {
+const options = {
   enableTime: true,
   time_24hr: true,
   defaultDate: new Date(),
   minuteIncrement: 1,
+
   onClose(selectedDates) {
     const selectedDate = selectedDates[0];
+    const now = new Date();
 
     if (selectedDate <= new Date()) {
       startBtn.disabled = true;
@@ -44,7 +46,8 @@ flatpickr("#datetime-picker", {
       userSelectedDate = selectedDate;
     }
   }
-});
+};
+flatpickr(input, options);
 
 
 function addLeadingZero(value) {
