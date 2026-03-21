@@ -71,7 +71,7 @@ function convertMs(ms) {
 
 
 function updateClockface({ days, hours, minutes, seconds }) {
-  daysSpan.textContent = days;
+  daysSpan.textContent = addLeadingZero(days);
   hoursSpan.textContent = addLeadingZero(hours);
   minutesSpan.textContent = addLeadingZero(minutes);
   secondsSpan.textContent = addLeadingZero(seconds);
